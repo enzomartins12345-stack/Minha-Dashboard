@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>📊 Meu Dashboard</h1>
+        <div class="header-actions">
+            <button id="btn-tema" class="btn-secundario" type="button">🌙 Modo Escuro</button>
+            <button id="btn-atualizar" type="button">🔄 Atualizar Clima</button>
+        </div>
+    </header>
+
+    <!-- Grid principal do Dashboard -->
+    <main class="dashboard-grid">
+
+        <!-- Card 1: Clima (API Open-Meteo) -->
+        <section class="card">
+            <h2>🌤️ Clima Atual (Goiânia)</h2>
+            <div id="clima-conteudo" class="card-body">
+                <p class="loading">Carregando clima...</p>
+            </div>
+        </section>
+
+        <!-- Card 2: Consulta de CEP (BrasilAPI) -->
+        <section class="card">
+            <h2>📍 Consulta Rápida de CEP</h2>
+            <div class="input-group">
+                <input type="text" id="input-cep" placeholder="Digite o CEP (ex: 74000000)" maxlength="8" inputmode="numeric">
+                <button id="btn-buscar-cep" type="button">Buscar</button>
+            </div>
+            <div id="cep-conteudo" class="card-body">
+                <p>Digite um CEP acima para consultar.</p>
+            </div>
+        </section>
+
+        <!-- Card 3: Feriados nacionais (Nager.Date) -->
+        <section class="card">
+            <h2>📅 Feriados Nacionais</h2>
+            <div class="input-group">
+                <input type="number" id="input-ano-feriados" aria-label="Ano dos feriados" min="1900" placeholder="Ano">
+                <button id="btn-buscar-feriados" type="button">Buscar</button>
+            </div>
+            <div id="feriados-conteudo" class="card-body">
+                <p>Escolha um ano para consultar os feriados nacionais.</p>
+            </div>
+        </section>
+
+        <!-- Card 4: Consulta de DDD (BrasilAPI) -->
+        <section class="card">
+            <h2>☎️ Consulta de DDD</h2>
+            <div class="input-group">
+                <input type="text" id="input-ddd" placeholder="Digite o DDD (ex: 62)" maxlength="2" inputmode="numeric">
+                <button id="btn-buscar-ddd" type="button">Buscar</button>
+            </div>
+            <div id="ddd-conteudo" class="card-body">
+                <p>Digite um DDD para consultar o estado e as cidades.</p>
+            </div>
+        </section>
+
+        <!-- Card 5: Conversor de moedas (Frankfurter) -->
+        <section class="card">
+            <h2>💱 Conversor de Moedas</h2>
+            <label for="input-valor-moeda">Valor:</label>
+            <input type="number" id="input-valor-moeda" min="0" step="any" placeholder="Digite um valor">
+
+            <div class="input-group">
+                <select id="moeda-origem" aria-label="Moeda de origem">
+                    <option value="BRL">Real (BRL)</option>
+                    <option value="USD">Dólar (USD)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                </select>
+                <select id="moeda-destino" aria-label="Moeda de destino">
+                    <option value="USD">Dólar (USD)</option>
+                    <option value="BRL">Real (BRL)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                </select>
+            </div>
+            <button id="btn-converter" type="button">Converter</button>
+            <div id="conversor-conteudo" class="card-body">
+                <p>Informe o valor e escolha as moedas para converter.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

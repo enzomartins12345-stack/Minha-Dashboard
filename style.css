@@ -1,0 +1,195 @@
+/* Reset básico e variáveis de cores (Tema Claro padrão) */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --secondary: #475569;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --input-bg: #ffffff;
+}
+
+/* Variáveis sobrescritas quando a classe .dark-mode está ativa no body */
+body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --secondary: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --input-bg: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Cabeçalho com Flexbox */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s, background-color 0.3s;
+}
+
+button.btn-secundario {
+    background-color: var(--secondary);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Layout responsivo com CSS Grid */
+.dashboard-grid {
+    display: grid;
+    /* Cria colunas automáticas de no mínimo 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Estilização dos Cards */
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: background-color 0.3s;
+    min-width: 0;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+input,
+select {
+    min-width: 0;
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 6px;
+}
+
+label {
+    color: var(--text-main);
+    font-weight: bold;
+    margin-bottom: -8px;
+}
+
+.card-body {
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+.card-body p + p {
+    margin-top: 7px;
+}
+
+.loading {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.erro {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.lista-resultados {
+    margin: 8px 0 0 20px;
+    padding-right: 5px;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.lista-resultados li {
+    margin-bottom: 7px;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions button {
+        flex: 1;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group input,
+    .input-group select {
+        flex-basis: 100%;
+    }
+
+    .input-group button {
+        width: 100%;
+    }
+}
